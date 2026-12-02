@@ -720,8 +720,9 @@ which forces $k_8\ge7$.
 
 For a marked line with one large block $B$, an integer program bounds
 the load. Its variables count the other blocks of each shape, subject to
-the number of blocks, the minimum point loads, and the rule that no
-triple outside $B$ lies in two blocks. Exact integer Farkas certificates
+the number of blocks, the minimum point loads, and the rules that every
+other block meets $B$ in at most two points and that no triple not
+contained in $B$ lies in two blocks. Exact integer Farkas certificates
 show that a column with a 6-block has load at most 75, 81, 91, 97 for
 $d=8,9,10,11$. A row with a 6-block or a 7-block has load at most
 78, 88, 94 for $d=9,10,11$. For $d=11$ the cases are split by the
@@ -735,7 +736,7 @@ of $C$, so by symmetry one is fixed. If none of these cases holds, no
 block other than $B$ has five points and the load is at most
 $6+22\cdot4=94<98$ (or $6+21\cdot4=90<95$).
 
-With two large blocks $B_1$, $B_2$, meeting in at most two points, the
+With two 6-blocks $B_1$, $B_2$, which meet in at most two points, the
 load is smaller. At $d=10$ they share two points and cover all ten, so
 the load is at most $50+50-16=84$ (rows, $48+48-14=82$). At $d=11$, if
 they share one point, the bound is $50+50-8=92$ (rows, 89). Suppose
@@ -744,9 +745,13 @@ $r_0$ be the eleventh point, lying in $a$ blocks. Each other block $b$
 meets $U$ in $t_b\le4$ points. On a column,
 $\sum_b|b\cap B_i|\le50-8$ and $\sum_b|b\cap I|\ge16-4$, so
 $\sum_bt_b\le72$. Two blocks through $r_0$ share no two points of $U$,
-so $\sum_{b\ni r_0}\binom{t_b}{2}\le\binom{10}{2}$. Maximizing the load
-$12+\sum_bt_b+a$ under these constraints gives 97. On a row the same
-steps give $\sum_bt_b\le70$ and load at most 94. A 6-block and a 7-block
+so $\sum_{b\ni r_0}\binom{t_b}{2}\le\binom{10}{2}$. As
+$\binom{t}{2}\ge3t-6$ for $0\le t\le4$, this gives
+$\sum_{b\ni r_0}t_b\le15+2a$, and the other $21-a$ blocks give at most
+$4(21-a)$, so $\sum_bt_b\le99-2a$. The load $12+\sum_bt_b+a$ is then at
+most $12+\min(72+a,99-a)\le97$, as $a$ is an integer. On a row the same
+steps give $\sum_bt_b\le\min(70,95-2a)$ and load at most
+$12+\min(70+a,95-a)\le94$. A 6-block and a 7-block
 fit only on 11 points, with load at most $48+49-14=83$, and two
 7-blocks do not fit.
 
@@ -810,7 +815,7 @@ least $241-232=9$, so the two orientations are symmetric with point
 loads at least 8 and 23 blocks. Two parallel lines share at most six
 entries, as $9s\le2s+44$. A 6-block $B$ has load at most 50, so it
 consists of at least four nine-lines and at most two longer lines with
-total excess two. Hence a line with a 6-block has $2k+z_{10}\ge10$,
+total excess at most two. Hence a line with a 6-block has $2k+z_{10}\ge10$,
 where $z_c$ counts the $c$-lines it meets, and all its lines of degree
 at least 12 lie outside $B$. The large-block bounds of
 Proposition~\ref{prop:232} carry over. A line with a 6-block has load at
@@ -854,7 +859,7 @@ $24\times24$ / 241 & 9pt, 23 blk, loads $\ge8$, total $\ge86$ & 1{,}217 & 0 (8-c
  & 11pt, 23 blk, loads $8^39^710^1$ & 68{,}645 & 0 (8-cl.) & $L_{11,k=3}\le96$\\
 \bottomrule
 \end{tabular}
-\caption{Exclusions of projections without large blocks at order 24. Each class is enumerated without upper caps on loads or degrees and no member completes. Extra cliques counts sets of $\delta-1$ blocks that could accompany a further entry of the marked line. The row-side 10-point catalogues of load 88 include the projections without 5-blocks.}\label{tab:24}
+\caption{Exclusions of projections without large blocks at order 24. Each class is enumerated using only the bounds forced by the matrix dimensions and the load restrictions stated in the table, and no member completes. Extra cliques counts sets of $\delta-1$ blocks that could accompany a further entry of the marked line. The row-side 10-point catalogues of load 88 include the projections without 5-blocks.}\label{tab:24}
 \end{table}
 
 \section{Computational checks}\label{sec:replay}

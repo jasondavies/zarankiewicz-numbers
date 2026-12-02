@@ -9,7 +9,12 @@ Proof outline:
    For s = 6, sum_{c in B} d_c <= 56 (load <= 50), so B contains at least four 9-lines,
    2k + z_10 >= 10, and sum_{c>=12} z_c <= d - 6.
 3. Multi-six-block lines: a 9-line has <= 1 six-block; a 10-line with >= 2 six-blocks has
-   load <= 50 + 50 - 16 = 84 <= 91; an 11-subset with >= 2 six-blocks has load <= 50 + 50 - 8 = 92 <= 97.
+   load <= 50 + 50 - 16 = 84 <= 91. On an 11-subset with >= 2 six-blocks, two sharing one point
+   give load <= 50 + 50 - 8 = 92; two six-blocks sharing two points cover 10 points; with r0 the eleventh point, in a
+   blocks, and t_b = |b n (B1 u B2)| <= 4 for the other blocks, sum t_b <= 72 and the blocks
+   through r0 use distinct pairs of the 10, so sum_(b ni r0) t_b <= 15 + 2a (C(t,2) >= 3t - 6)
+   and load <= 12 + min(72 + a, 99 - a) <= 97.
+   Either way the load is <= 97, the bound used for 11-lines below.
 4. Exact integer Farkas certification of 1-six-block projections (block 0 = {0..5}, 22 blocks
    of size <= 5 meeting {0..5} in <= 2 points, loads >= 8, every triple covered <= 1 time):
    - d = 9:  max load <= 81

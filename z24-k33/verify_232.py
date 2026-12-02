@@ -6,14 +6,25 @@ Proof outline at weight 233 on 23 rows x 24 columns:
    degree >= 233 - 225 = 8.
 2. Large shared blocks:
    - Column side (23 remaining cols, row deg >= 9): s shared rows satisfy 9s <= 2s + 44 => s <= 6.
-     A 6-block B has total load <= 50, forcing k_9 >= 4, 2*k_9 + z_10 >= 10, sum_{r>=12} z_r <= c - 6.
-     Multi-six-block loads: d=10 <= 84 <= 91; d=11 <= 92 <= 97.
+     A 6-block B has total load <= 50, forcing k_9 >= 4 (also 2*k_9 + z_10 >= 10 and sum_{r>=12} z_r <= c - 6,
+     which the linear program below does not use).
+     Multi-six-block loads: d=10 <= 84 <= 91. At d=11, two six-blocks sharing one point give
+     <= 92; two six-blocks sharing two points cover 10 points; with r0 the eleventh point, in a
+     blocks, and t_b = |b n (B1 u B2)| <= 4 for the other blocks, sum t_b <= 72 and the blocks
+     through r0 use distinct pairs of the 10, so sum_(b ni r0) t_b <= 15 + 2a (C(t,2) >= 3t - 6)
+     and load <= 12 + min(72 + a, 99 - a) <= 97.
      1-six-block exact integer Farkas bounds: d=8 <= 75, d=9 <= 81, d=10 <= 91, d=11 <= 97.
    - Row side (22 remaining rows, col deg >= 8): s shared cols satisfy 8s <= 2s + 42 => s <= 7.
-     A 6-block B has total load <= 48, forcing 2*k_8 + k_9 >= 6 and 3*k_8 + 2*k_9 + z_10 >= 12.
+     A 6-block B has total load <= 48, forcing 2*k_8 + k_9 >= 6 (and 3*k_8 + 2*k_9 + z_10 >= 12, unused below).
      A 7-block B has total load = 49 (all 7 cols have deg 8, so k_8 >= 7, automatically satisfying
      the 6-block inequalities).
-     Multi-large-block loads: d=10 <= 82 <= 88; d=11 <= 89 <= 93 (and <= 88 if k_8 = 0).
+     Multi-large-block loads: d=10 <= 82 <= 88. At d=11, two six-blocks sharing one point give
+     <= 89; two six-blocks sharing two points cover 10 points; with r0 the eleventh point, in a
+     blocks, and t_b = |b n (B1 u B2)| <= 4 for the other blocks, sum t_b <= 70 and the blocks
+     through r0 use distinct pairs of the 10, so sum_(b ni r0) t_b <= 15 + 2a (C(t,2) >= 3t - 6)
+     and load <= 12 + min(70 + a, 95 - a) <= 94;
+     a six-block and a seven-block give <= 48 + 49 - 14 = 83. So the load is <= 94, and <= 93
+     if k_8 = 0 by the argument below, which holds for any six-block.
      1-six-block exact integer Farkas bounds: d=9 <= 78, d=10 <= 88, d=11 <= 94 (loads >= 7),
      and d=11 <= 93 when k_8 = 0 (loads >= 8: every remaining block hits 2 points of B, so each
      p in B has degree 7 and 2*sum_{b ni p} t_b <= 10 + 3*7 = 31 => sum t_b <= 15 => total <= 48 + 45 = 93).
