@@ -600,7 +600,7 @@ Each black cell is a one.}\label{fig:witness}
 In $\mathbb Z/24\mathbb Z$ take the translates of
 $\{0,1,2,3,5,8,11,13,17,18\}$. Every triple of translates has
 intersection of size at most two. This gives a 10-regular $24\times24$
-witness of weight 240 (\code{z24-k33/witness-240.txt}), and deleting
+witness of weight 240 (\proofdir{z24-k33/witness-240.txt}{\code{z24-k33/witness-240.txt}}), and deleting
 one, two, or three rows gives 230, 220, and 210 ones on $23\times24$,
 $22\times24$, and $21\times24$. Column deletion immediately gives
 $z(23,24)\le\lfloor24\cdot225/23\rfloor=234$.
@@ -624,53 +624,80 @@ load eight and five have minimum seven. None reaches nine. Hence a
 column of degree at most nine exists. Delete it and use transposition.
 \end{proof}
 
-We now tighten the rectangular bounds to $z(23,24)\le232$ and resolve
-$z(24,24)=240$. Throughout this section, ``load'' of a marked $d$-line
-(or $d$-subset of entries on a line) means the total size of its
-projection onto the remaining lines, i.e.\ $\sum_{j}(d_j-1)$ over its
-$d$ incident opposite lines. Because the marked line already contains
-all $d$ points, any triple of those $d$ points can appear in at most
-\emph{one} of the remaining blocks without forming $K_{3,3}$.
+We now tighten the rectangular bounds and resolve $z(24,24)=240$. The two main
+arguments bound the load of a marked line in every possible
+configuration and then show, by a linear program over degree counts,
+that these bounds cannot hold simultaneously.
+
+\paragraph{Notation.}
+Call a line of degree $c$ a $c$-line. Mark a line $\ell$ of degree $d$.
+As in Lemma~\ref{lem:mark}, its entries are the points, every other line
+parallel to $\ell$ restricts to a block, and a point whose opposite
+line has degree $c$ has load $c-1$. The \emph{load} of $\ell$ is the sum
+of its point loads, which is also the total size of the blocks. Since
+$\ell$ contains every point, no three points lie in two blocks. An
+$s$-block is a block of size $s$, and a \emph{large} block is one of
+size at least six. For a line, $k$ denotes the number of nine-lines it
+meets, and on $23\times24$ a row meets $k_8$ eight-columns and $k_9$
+nine-columns. We write $m_9$ for the number of nine-rows and $n_8$, $n_9$
+for the numbers of eight- and nine-columns.
+
+A computation may mark only $p$ entries of a longer line. Let $\delta$ be
+the minimum degree of the opposite lines. An entry of $\ell$ outside the
+mark lies on an opposite line with $\delta-1$ further entries, and the
+blocks of their lines meet the mark pairwise in at most one point.
+A catalogue of $p$-point projections in which no $\delta-1$ blocks
+pairwise meet in at most one point therefore also bounds every
+$p$-subset of a longer line. The column headed ``Extra cliques'' in
+Table~\ref{tab:24} records this check.
 
 \begin{proposition}\label{prop:ladder24}
 $z(21,24)\le216$, $z(22,24)\le224$, and $z(23,24)\le233$.
 \end{proposition}
 \begin{proof}
-\emph{Weight 217 on $21\times24$.} Since $z(21,23)=208$, every column
-has degree at least $217-208=9$ (exact profile $9^{23}10^1$). Two rows
-cannot share six columns ($6\cdot9=54>12+19\cdot2=50$). As
-$21\cdot10<217$, some row has degree at least 11; marking 11 of its
-columns gives 20 blocks of size at most five on 11 points with loads in
-$\{8,9\}$ and total load at least 88. Exhaustion finds zero such
-projections, so $z(21,24)\le216$.
+\emph{Weight 217 on $21\times24$.} Since $z(21,23)\le208$, every column
+has degree at least $217-208=9$. The degrees sum to $217=24\cdot9+1$,
+so the column profile is $9^{23}10^1$. Two rows cannot share six columns,
+since $6\cdot9=54>12+19\cdot2=50$. As $21\cdot10<217$, some row has
+degree at least 11. Marking 11 of its columns gives 20 blocks of size at
+most five on 11 points, with loads 8 or 9 and total load at least 88.
+No such projection exists, so $z(21,24)\le216$.
 
-\emph{Weight 225 on $22\times24$.} From $z(21,24)\le216$ and
-$z(22,23)=216$, every row and column has degree at least 9, column
-degrees lie in $[9,18]$, and no two rows share six columns
-($6\cdot9=54>12+20\cdot2=52$), forcing row degrees at most 13. Writing
-$W_r=\sum_{c\in r}(d_c-9)$, enumerating projections with loads in
-$[8,17]$ (all with zero 8-cliques) and excluding them with \code{borders}
-yields $W_r\le7$ for 9-rows (234 marks at load $\ge80$), $W_r\le5$ for
-10-rows (81 marks at load $\ge86$), and $W_r\le1$ for rows of degree at
-least 11 (338 marks at load $\ge90$). On the column side, excluding all
-9 projections of 11 points with at most one load-8 point and load
-$\ge98$ (zero 8-cliques) proves every column of degree $c\ge11$ meets
-at least $c-9$ nine-rows. Testing all $214\times30$ degree-profile pairs
-with $K_{3,3}$ convexity and exact integer Farkas LP certificates leaves
-zero survivors, so $z(22,24)\le224$.
+\emph{Weight 225 on $22\times24$.} By $z(21,24)\le216$ and
+$z(22,23)=216$, every row and column has degree at least 9. The column
+excess $\sum_j(c_j-9)=225-216=9$ caps column degrees at 18. Two rows
+cannot share six columns, since $6\cdot9=54>12+20\cdot2=52$. The other
+21 rows therefore hold at most $21\cdot5$ of the at least $8d$ further
+entries on the columns of a $d$-row, so $d\le13$. Put
+$W_r=\sum_{j\sim r}(c_j-9)$, so that a $d$-row has load $8d+W_r$.
+Catalogues with point loads from 8 to 17 show that $W_r\le7$ for
+nine-rows (234 projections at load at least 80), $W_r\le5$ for ten-rows
+(81 at load at least 86), and $W_r\le1$ for rows of degree at least 11
+(338 at load at least 90). On a column of degree $c\ge11$ with fewer than
+$c-9$ nine-rows, eleven rows can be chosen with at most one nine-row.
+Six of these rows have at least 59 entries, more than $12+22\cdot2$, so
+there is no large block. None of the nine such projections of load at least 98 completes, so
+every such column meets at least $c-9$ nine-rows. There are 214 row
+profiles and 30 column profiles of weight 225. For each pair that
+survives counting filters, a linear program certifies infeasibility.
+Its variables count the rows of each degree by the number of
+nine-columns they meet, and their incidences with the longer columns.
+Its constraints are the bounds above and the pair and triple counts on
+the nine-columns. Hence $z(22,24)\le224$.
 
-\emph{Weight 234 on $23\times24$.} From $z(22,24)\le224$ and
+\emph{Weight 234 on $23\times24$.} By $z(22,24)\le224$ and
 $z(23,23)=225$, every row has degree at least 10 and every column has
-degree at least 9. By the 11-point obstruction of
-Proposition~\ref{prop:243}, no column has degree at least 11, forcing
-the column profile $9^610^{18}$. Any row of degree at least 11 meeting
-at least six 10-columns yields an 11-column subset avoiding 6-blocks
-($5\cdot9+10=55>12+21\cdot2=54$) with loads in $\{8,9\}$ and load at
-least 94; all 388 such projections have zero 8-cliques and are excluded
-by \code{borders}. Every row of degree at least 11 therefore has degree
-11 and contains all six 9-columns. Since $23\cdot10<234$, at least four
-such rows exist, forming $K_{4,6}\supset K_{3,3}$. Hence
-$z(23,24)\le233$.
+degree at least 9. The 11-point obstruction in the proof of
+Proposition~\ref{prop:243} rules out a column of degree at least 11,
+so the column profile is $9^610^{18}$. Six columns of which at most five
+are nine-columns have at least $5\cdot9+10=55>12+21\cdot2$ entries
+and cannot be shared by two rows. A row of degree at least 11 meeting at
+least six ten-columns thus has an 11-column subset without large blocks,
+with loads 8 or 9 and load at least $11\cdot8+6=94$. All 388 such
+projections fail to complete. Every row of degree at least 11 therefore
+meets at most five ten-columns, so it is an 11-row containing all six
+nine-columns. Since $23\cdot10<234$ there are at least four such rows,
+forming $K_{4,6}\supset K_{3,3}$. Hence $z(23,24)\le233$.
 \end{proof}
 
 \begin{proposition}\label{prop:232}
@@ -679,57 +706,96 @@ $z(23,24)\le232$.
 \begin{proof}
 Suppose a $23\times24$ matrix has weight 233. By
 Proposition~\ref{prop:ladder24} and $z(23,23)=225$, every row has degree
-at least 9 and every column has degree at least 8.
+at least 9 and every column has degree at least 8. We bound the loads of
+marked columns (points are rows, loads at least 8, 23 blocks) and marked
+rows (points are columns, loads at least 7, 22 blocks), first with a
+large block and then without.
 
-On the column side (23 remaining columns, row degrees $\ge9$), $s$ rows
-shared by two columns satisfy $9s\le2s+44$, so $s\le6$. A 6-block $B$
-has load $\le50$ and contains at least four 9-rows. Two 6-blocks give
-load $\le84$ ($d=10$) or $\le92$ ($d=11$). For a 1-six-block projection
-(block 0 $=B$ and 22 remaining blocks of size at most five meeting $B$
-in at most two points, every triple covered at most once, loads $\ge8$),
-exact integer Farkas certificates (single root duals for $d\le10$ and
-six $S_6\times S_5$ symmetry-split Farkas branch-and-bound certificates
-for $d=11$) prove total load at most $75,81,91,97$ for $d=8,9,10,11$.
+\emph{Large blocks.} Two columns sharing $s$ rows need $9s\le2s+44$, so
+$s\le6$. A 6-block $B$ of a column then has load at most
+$12+44-6=50$, and so contains at least four nine-rows. Two rows sharing
+$s$ columns need $8s\le2s+42$, so $s\le7$. A 6-block of a row has load at
+most 48, which forces $2k_8+k_9\ge6$, and a 7-block has load exactly 49,
+which forces $k_8\ge7$.
 
-On the row side (22 remaining rows, column degrees $\ge8$), $s$ columns
-shared by two rows satisfy $8s\le2s+42$, so $s\le7$. A 6-block $B$ has
-load $\le48$ (forcing $2k_8+k_9\ge6$, where $k_8,k_9$ count incident 8-
-and 9-columns) and a 7-block has load 49 (forcing $k_8\ge7$). Multi-large-block
-loads are at most $82$ ($d=10$) and $89$ ($d=11$). Exact integer Farkas
-certificates prove 1-six-block loads at most $78,88,94$ for $d=9,10,11$
-(loads $\ge7$) and 1-seven-block loads (with unrestricted remaining
-block sizes) at most $78,88,94$ for $d=9,10,11$. When a 1-six-block
-11-row has $k_8=0$ (all loads $\ge8$), $\sum_{p\in B}\mathrm{load}(p)=48$
-forces every remaining block to hit exactly two points of $B$; each
-$p\in B$ then lies in 7 blocks whose intersections $t_b$ with the 5
-points outside $B$ cover disjoint pairs of those 5 points. Using
-$2t-3\le\binom{t}{2}$ gives
-$2\sum_{b\ni p}t_b\le\binom{5}{2}+3\cdot7=31$, hence
-$\sum_{b\ni p}t_b\le15$. Summing over the six points $p\in B$ gives
-$2\sum_b t_b\le90$, so total load is at most $48+45=93$.
+For a marked line with one large block $B$, an integer program bounds
+the load. Its variables count the other blocks of each shape, subject to
+the number of blocks, the minimum point loads, and the rule that no
+triple outside $B$ lies in two blocks. Exact integer Farkas certificates
+show that a column with a 6-block has load at most 75, 81, 91, 97 for
+$d=8,9,10,11$. A row with a 6-block or a 7-block has load at most
+78, 88, 94 for $d=9,10,11$. For $d=11$ the cases are split by the
+blocks meeting the five points $C$ outside a 6-block $B$: $C$ is a
+block; a 4-subset of $C$ is a block; a 3-subset is; a block of size at
+most two avoids $B$; or every block meets $B$ and some 5-block meets it
+in one point, or else in two. If a 4-subset of $C$ is a block, reaching
+the threshold needs at least four 5-blocks (five on the row side). Each
+consists of two points of $B$, two of that 4-subset and the fifth point
+of $C$, so by symmetry one is fixed. If none of these cases holds, no
+block other than $B$ has five points and the load is at most
+$6+22\cdot4=94<98$ (or $6+21\cdot4=90<95$).
 
-For no-6-block projections, enumeration and exclusion via
-\code{small_points}, \code{ten_points}, clique filtering
-(\code{compatible_groups}), and \code{borders} (with unconditional upper
-load and degree caps) rule out all classes in Table~\ref{tab:24}: on the column side, $C_8\le78$,
-$C_9\le85$, $C_{10}\le91$, $C_{11}\le97$, every column of degree
-$c\ge11$ meets at least $c-8$ nine-rows, and every 11-subset with three
-nine-rows has load $\le96$ (giving load $\le96+8(c-11)$ when
-$k_9=c-8$); on the row side, $R_9\le82$, $R_{10}\le88$, every 10-row
-satisfies $2k_8+k_9\ge3$ (excluding the unique load-88 profiles
-$7^19^9$ and $8^29^8$, neither of which can contain a 6-block or
-7-block), every 10-row with $(k_8,k_9)=(0,3)$ has load $\le87$
-(excluding $8^39^610^1$), and every no-6-block 11-subset has load
-$\le93$ (zero 7-cliques), extending by averaging over 11-subsets to
-$\lfloor d\cdot93/11\rfloor$ ($k_8=0$) and $\lfloor d\cdot94/11\rfloor$
-($k_8\ge1$) for all rows of degree $d\ge12$.
+With two large blocks $B_1$, $B_2$, meeting in at most two points, the
+load is smaller. At $d=10$ they share two points and cover all ten, so
+the load is at most $50+50-16=84$ (rows, $48+48-14=82$). At $d=11$, if
+they share one point, the bound is $50+50-8=92$ (rows, 89). Suppose
+instead they share the two points of $I$, let $U=B_1\cup B_2$, and let
+$r_0$ be the eleventh point, lying in $a$ blocks. Each other block $b$
+meets $U$ in $t_b\le4$ points. On a column,
+$\sum_b|b\cap B_i|\le50-8$ and $\sum_b|b\cap I|\ge16-4$, so
+$\sum_bt_b\le72$. Two blocks through $r_0$ share no two points of $U$,
+so $\sum_{b\ni r_0}\binom{t_b}{2}\le\binom{10}{2}$. Maximizing the load
+$12+\sum_bt_b+a$ under these constraints gives 97. On a row the same
+steps give $\sum_bt_b\le70$ and load at most 94. A 6-block and a 7-block
+fit only on 11 points, with load at most $48+49-14=83$, and two
+7-blocks do not fit.
 
-Finally, for each of the 5{,}692 arithmetically admissible triples
-$(m_9,n_8,n_9)$ counting 9-rows, 8-columns, and 9-columns (with
-unrestricted $d_r\le24$, $d_c\le23$, $K_{3,3}$-free triple bounds, and
-pair bounds $6\binom{n_8}{2}$, $6\binom{n_9}{2}$,
-$6\binom{n_8+n_9}{2}$, and $7\binom{m_9}{2}$), exact integer Farkas
-duals certify the coupled two-sided degree-load LP infeasible.
+On an 11-row with $k_8=0$ and a 6-block $B$, every point of $B$ has load
+exactly 8. The 21 other blocks then meet $B$ in exactly two points each.
+The seven other blocks through a point $p\in B$ meet the five points outside $B$
+in sets with $t_b$ elements and no pair in common. As
+$2t-3\le\binom{t}{2}$ for $0\le t\le5$, we get
+$2\sum_{b\ni p}t_b-21\le10$, so $\sum_{b\ni p}t_b\le15$. Summing over
+$p\in B$ counts every block twice, so the load is at most
+$48+45=93$.
+
+\emph{No large blocks.} Write $C_d$ and $R_d$ for the largest load of a
+$d$-column or $d$-row without a large block. The exclusions in
+Table~\ref{tab:24} give $C_8\le78$, $C_9\le85$, $C_{10}\le91$,
+$C_{11}\le97$, $R_9\le82$ and $R_{10}\le88$. In the following
+consequences a line of degree above 11 is bounded by its 11-subsets.
+\begin{itemize}
+\item A column of degree $c\ge11$ meets at least $c-8$ nine-rows. An
+11-subset with at most two nine-rows would have load at least 97.
+The two catalogues of load at least 98, and of load 97 with loads 8
+and 9, exclude this.
+\item An 11-subset of a column containing exactly three nine-rows has
+load at most 96. Such a column with $c-8$ nine-rows therefore has load
+at most $96+8(c-11)$.
+\item Every ten-row has $2k_8+k_9\ge3$. The only load-88 profiles with
+$2k_8+k_9\le2$ are $7^19^9$ and $8^29^8$, and neither admits a large block.
+\item A ten-row with $(k_8,k_9)=(0,3)$ has load at most 87, after
+excluding the profile $8^39^610^1$.
+\item An 11-subset of a row without a large block has load at most 93.
+Averaging over 11-subsets bounds a $d$-row with $d\ge12$ by
+$\lfloor93d/11\rfloor$ if $k_8=0$ and by $\lfloor94d/11\rfloor$
+otherwise.
+\end{itemize}
+
+\emph{The linear program.} The excess $\sum(d_r-10)=3$ gives
+$d_r\le13+m_9$, and $\sum(c_j-10)=-7$ gives $c_j\le3+2n_8+n_9$ and
+$2n_8+n_9\ge7$. A column of degree $c\ge11$ meets at least $c-8$
+nine-rows, so $c\le m_9+8$. There are 5{,}692 admissible triples $(m_9,n_8,n_9)$. For each
+of them the following linear program is infeasible, by an exact integer
+Farkas certificate. Its variables are the numbers of rows and columns of
+each degree and the incidences between degree classes. Rows are further
+split by $(k_8,k_9)$ and columns by $k$. The constraints are the degree
+sums, the marginals linking these counts, and an upper bound on load for
+every line, given by the larger of its bounds with and without large
+blocks. They also include the pair and triple bounds
+$6\binom{n_8}{2}$, $6\binom{n_9}{2}$, $6\binom{n_8+n_9}{2}$,
+$7\binom{m_9}{2}$ and $2\binom{\cdot}{3}$ for the incidences of rows with
+eight- and nine-columns and of columns with nine-rows.
 \end{proof}
 
 \begin{theorem}\label{thm:240}
@@ -737,26 +803,28 @@ $z(24,24)=240$.
 \end{theorem}
 \begin{proof}
 The cyclic witness gives $z(24,24)\ge240$. Suppose a $24\times24$ matrix
-has weight 241. By Proposition~\ref{prop:232}, every row and column has
-degree at least $241-232=9$. Any $s$ lines shared by two opposite lines
-satisfy $9s\le2s+44$, forcing $s\le6$. A 6-block $B$ has load $\le50$,
-forcing at least four 9-lines in $B$, $2k+z_{10}\ge10$, and
-$\sum_{c\ge12}z_c\le d-6$. Multi-six-block loads are at most 84
-($d=10$) and 92 ($d=11$). As in Proposition~\ref{prop:232}, exact
-integer Farkas certificates prove 1-six-block loads at most $81,91,97$
-for $d=9,10,11$.
+has weight 241. By Proposition~\ref{prop:232}, every line has degree at
+least $241-232=9$, so the two orientations are symmetric with point
+loads at least 8 and 23 blocks. Two parallel lines share at most six
+entries, as $9s\le2s+44$. A 6-block $B$ has load at most 50, so it
+consists of at least four nine-lines and at most two longer lines with
+total excess two. Hence a line with a 6-block has $2k+z_{10}\ge10$,
+where $z_c$ counts the $c$-lines it meets, and all its lines of degree
+at least 12 lie outside $B$. The large-block bounds of
+Proposition~\ref{prop:232} carry over. A line with a 6-block has load at
+most 81, 91, 97 for $d=9,10,11$, and two 6-blocks give at most 84 or 97
+for $d=10,11$.
 
-Excluding the five no-6-block projection classes at weight 241
-(Table~\ref{tab:24}, all verified to have zero 8-cliques) gives
-$L_9\le85$, $L_{10}\le91$, $L_{11}\le97$, that every line of degree
-$d\ge11$ meets at least $d-8$ nine-lines (and since $24\cdot10<241$,
-both sides have a line of degree $\ge11$, forcing $3\le m_9,n_9\le23$),
-and that every 11-subset with three nine-lines avoids 6-blocks
-($3\cdot10+3\cdot9=57>56$) and has load $\le96$ (giving load
-$\le96+8(d-11)$ when $k=d-8$). For each of the 231 pairs $(m_9,n_9)$
-with $3\le m_9\le n_9\le23$ (unrestricted $d_{\max}=24$), an exact
-integer Farkas dual certifies the coupled two-sided incidence LP
-infeasible at weight 241.
+Without large blocks, the five exclusions at weight 241 in
+Table~\ref{tab:24} give load at most 85, 91, 97 for $d=9,10,11$. As in
+Proposition~\ref{prop:232}, a line of degree $d\ge11$ meets at least
+$d-8$ nine-lines. An 11-subset with exactly three nine-lines has no
+6-block, since $3\cdot10+3\cdot9=57>56$, and has load at most 96. Since
+$24\cdot10<241$, each side has a line of degree at least 11, so
+$3\le m_9,n_9\le23$. By transposition we may assume $m_9\le n_9$. For
+each of the 231 pairs $(m_9,n_9)$ an exact integer Farkas certificate
+shows the analogous linear program infeasible. Its lines are split by
+degree, by $k$, and by whether they contain a 6-block.
 \end{proof}
 
 \begin{table}[t]\centering\small
@@ -783,7 +851,7 @@ $24\times24$ / 241 & 9pt, 23 blk, loads $\ge8$, total $\ge86$ & 1{,}217 & 0 (8-c
  & 11pt, 23 blk, loads $8^39^710^1$ & 68{,}645 & 0 (8-cl.) & $L_{11,k=3}\le96$\\
 \bottomrule
 \end{tabular}
-\caption{No-6-block mark exclusions verified by \code{borders} at order 24 (all with unconditional upper load and degree caps). Row-side 10-point total-88 catalogues include zero-five-block projections.}\label{tab:24}
+\caption{Exclusions of projections without large blocks at order 24. Each class is enumerated without upper caps on loads or degrees and no member completes. Extra cliques counts sets of $\delta-1$ blocks that could accompany a further entry of the marked line. The row-side 10-point catalogues of load 88 include the projections without 5-blocks.}\label{tab:24}
 \end{table}
 
 \section{Computational checks}\label{sec:replay}
@@ -825,8 +893,10 @@ in exact integer arithmetic), and the nine-eight-column exclusion on
 $21\times23$ uses SciPy and NumPy with integer dual certificates.
 The order-24 results (Propositions~\ref{prop:ladder24}--\ref{prop:232}
 and Theorem~\ref{thm:240}) are replayed end-to-end by running
-\code{verify_242.py}, \code{verify_232.py}, and \code{verify_240.py} in
-\code{z24-k33} (using C++20, 64-bit nauty, SciPy, and NumPy, with exact
+\proofdir{z24-k33/verify_242.py}{\code{verify_242.py}},
+\proofdir{z24-k33/verify_232.py}{\code{verify_232.py}}, and
+\proofdir{z24-k33/verify_240.py}{\code{verify_240.py}} in
+\proofdir{z24-k33/README.md}{\code{z24-k33}} (using C++20, 64-bit nauty, SciPy, and NumPy, with exact
 integer Farkas certificates for all large-block and degree-load LPs).
 These are program-checked finite searches. Their
 correctness depends on the coverage arguments, the enumerators and the
@@ -888,13 +958,13 @@ $22\times23$ & Number of eight-columns
  & Final column-score bounds
  & \proofdir{z22x23-k33/verify_217.py}{\code{z22x23-k33/verify_217.py}}\\
 $21$--$23\times24$ & Quick bounds; ladder ($\le216,224,233$)
- & \code{z24-k33/verify_bounds.py}\\
- & & \code{z24-k33/verify_242.py}\\
+ & \proofdir{z24-k33/verify_bounds.py}{\code{z24-k33/verify_bounds.py}}\\
+ & & \proofdir{z24-k33/verify_242.py}{\code{z24-k33/verify_242.py}}\\
 $23\times24$ & Two-sided exclusion of 233 ($\le232$)
- & \code{z24-k33/verify_232.py}\\
+ & \proofdir{z24-k33/verify_232.py}{\code{z24-k33/verify_232.py}}\\
 $24\times24$ & Witness 240; exclusion of 241 ($=240$)
- & \code{z24-k33/witness-240.txt}\\
- & & \code{z24-k33/verify_240.py}\\
+ & \proofdir{z24-k33/witness-240.txt}{\code{z24-k33/witness-240.txt}}\\
+ & & \proofdir{z24-k33/verify_240.py}{\code{z24-k33/verify_240.py}}\\
 \bottomrule
 \end{tabular}
 \end{center}
