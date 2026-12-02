@@ -1,8 +1,8 @@
 """Verify z(23,24;3,3) <= 232 (given z(22,24;3,3) <= 224 and z(23,23;3,3) <= 225).
 
 Proof outline at weight 233 on 23 rows x 24 columns:
-1. By z(22,24;3,3) <= 224 (verified in verify_242.py) and z(23,23;3,3) <= 225 (verified
-   in z23-k33/verify.py), every row has degree >= 233 - 224 = 9 and every column has
+1. By z(22,24;3,3) <= 224 (verified in verify_242.py) and z(23,23;3,3) <= 225 (from
+   z(22,23;3,3) = 216 in z22x23-k33 by row deletion), every row has degree >= 233 - 224 = 9 and every column has
    degree >= 233 - 225 = 8.
 2. Large shared blocks:
    - Column side (23 remaining cols, row deg >= 9): s shared rows satisfy 9s <= 2s + 44 => s <= 6.

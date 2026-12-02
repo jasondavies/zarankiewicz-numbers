@@ -4,7 +4,7 @@ This repository collects exact values of Zarankiewicz numbers. Each value comes 
 
 The Zarankiewicz number $z(m,n;s,t)$ is the largest number of ones in an $m \times n$ binary matrix that contains no all-ones $s \times t$ submatrix. The rows and columns of the submatrix may be any $s$ rows and any $t$ columns, not necessarily adjacent. Equivalently, it is the largest number of edges in a bipartite graph with parts of sizes $m$ and $n$ that has no $K_{s,t}$ subgraph. This repository uses this maximum-ones convention throughout.
 
-The consolidated paper covers the eight consecutive square maxima from 17 × 17 through 24 × 24, the intervening rectangles, and order-24 rectangular bounds. [Paper (PDF)](paper/zarankiewicz-numbers.pdf) · [LaTeX source](paper/zarankiewicz-numbers.tex) · [Earlier summary through 22 × 22](results-through-22.md)
+The consolidated paper covers the eight consecutive square maxima from 17 × 17 through 24 × 24, the intervening rectangles, and order-24 rectangular bounds. [Paper (PDF)](paper/zarankiewicz-numbers.pdf) · [LaTeX source](paper/zarankiewicz-numbers.tex) · [Published v1 through 23 × 23](https://hexagonmath.org/2611.01224v1) · [Earlier summary through 22 × 22](results-through-22.md)
 
 ## Results
 

@@ -68,7 +68,7 @@ to independent permutations of its rows and columns.
 \end{theorem}
 
 The first rectangular entry was determined by Wei~\cite{wei}. Four of the
-seven square upper bounds follow immediately from the preceding rectangle
+eight square upper bounds follow immediately from the preceding rectangle
 by averaging the weights after a row deletion.
 One auxiliary value, $z(19,21)=177$, has two uses: an extra eight-one line
 would be needed to exceed 185 on $20\times21$, and two such parallel lines
@@ -787,7 +787,9 @@ $d_r\le13+m_9$, and $\sum(c_j-10)=-7$ gives $c_j\le3+2n_8+n_9$ and
 $2n_8+n_9\ge7$. A column of degree $c\ge11$ meets at least $c-8$
 nine-rows, so $c\le m_9+8$. There are 5{,}692 admissible triples $(m_9,n_8,n_9)$. For each
 of them the following linear program is infeasible, by an exact integer
-Farkas certificate. Its variables are the numbers of rows and columns of
+Farkas certificate. Counting the lines and incidences of a matrix of weight 233 gives a
+feasible point, since every constraint is one of the bounds proved
+above. Its variables are the numbers of rows and columns of
 each degree and the incidences between degree classes. Rows are further
 split by $(k_8,k_9)$ and columns by $k$. The constraints are the degree
 sums, the marginals linking these counts, and an upper bound on load for
@@ -824,7 +826,8 @@ $24\cdot10<241$, each side has a line of degree at least 11, so
 $3\le m_9,n_9\le23$. By transposition we may assume $m_9\le n_9$. For
 each of the 231 pairs $(m_9,n_9)$ an exact integer Farkas certificate
 shows the analogous linear program infeasible. Its lines are split by
-degree, by $k$, and by whether they contain a 6-block.
+degree, by $k$, and by whether they contain a 6-block, and again a
+matrix of weight 241 would give a feasible point.
 \end{proof}
 
 \begin{table}[t]\centering\small
@@ -859,7 +862,7 @@ For a lower bound, encode every row as an integer with a bit for each
 column. An independent witness check consists of summing the bit counts
 of the rows, then checking
 $\operatorname{popcount}(r_i\mathbin{\&} r_j\mathbin{\&}r_k)\le2$ for
-each $i<j<k$. For the preparation of this article all 18 stored witness
+each $i<j<k$. For the preparation of this article all 19 stored witness
 files were checked in both orientations from a clean export of the
 revision in~\cite{code}. The eight-orbit construction of the 225-one
 square can also be regenerated with \code{z23-k33/construct.py}. Clean-export replays for this article

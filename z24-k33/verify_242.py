@@ -44,7 +44,7 @@ def check_positive_controls(border):
 
 
 def check_21x24(fives, ten):
-    """Prove z(21,24;3,3) <= 216 from z(21,23;3,3) = 208.
+    """Prove z(21,24;3,3) <= 216 from z(21,23;3,3) <= 208.
 
     At weight 217 on 21x24 every column has degree >= 217 - 208 = 9 (exact column profile 9^23 10^1).
     No two rows share 6 columns since 6*9 = 54 > 12 + 19*2 = 50. Since 21*10 = 210 < 217, some row
