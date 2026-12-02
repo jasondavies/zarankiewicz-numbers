@@ -5,7 +5,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array}
 \usepackage[margin=1in]{geometry}
 \usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
-\hypersetup{pdftitle={Exact square and near-square Zarankiewicz numbers for K(3,3) through order 23},pdfauthor={Jason Davies}}
+\hypersetup{pdftitle={Exact square and near-square Zarankiewicz numbers for K(3,3) through order 24},pdfauthor={Jason Davies}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -13,22 +13,28 @@
 \newcommand{\code}[1]{\nolinkurl{#1}}
 \newcommand{\proofdir}[2]{\href{https://github.com/jasondavies/zarankiewicz-numbers/blob/b33dcd207d62331adc02e1cb6ef0021094ebd40b/#1}{#2}}
 \emergencystretch=2em
-\title{Exact square and near-square Zarankiewicz numbers\\for $K_{3,3}$ through order 23}
+\title{Exact square and near-square Zarankiewicz numbers\\for $K_{3,3}$ through order 24}
 \author{Jason Davies\thanks{\href{mailto:jason@jasondavies.com}{\nolinkurl{jason@jasondavies.com}}}}
-\date{November 27, 2026}
+\date{November 30, 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
 We determine the maximum number of ones in an $n\times n$ binary matrix
-avoiding an all-ones $3\times3$ submatrix for $17\le n\le23$. The maxima
-are $138,150,164,180,193,210,225$. We also determine the intervening
-$n\times(n+1)$ maxima for $17\le n\le22$. The extremal $22\times22$
-matrix is unique up to row and column permutations. For the upper bounds
-we mark a line, enumerate the induced families of sets, and test which
-families can carry the remaining entries. At $22\times23$, local bounds
-on the degrees incident with a column give two incompatible counts of the
-same incidences at weight 217. A matrix with 216 ones attains the bound.
-At the next order we obtain $240\le z(24,24;3,3)\le243$.
+avoiding an all-ones $3\times3$ submatrix for $17\le n\le24$. The maxima
+are $138,150,164,180,193,210,225,240$. We also determine the intervening
+$n\times(n+1)$ maxima for $17\le n\le22$, and obtain the order-24
+rectangular bounds $z(21,24)\le216$, $z(22,24)\le224$, and
+$230\le z(23,24)\le232$. The extremal $22\times22$ matrix is unique up
+to row and column permutations. For the upper bounds we mark a line,
+enumerate the induced families of sets, and test which families can
+carry the remaining entries. At $22\times23$, local bounds on the
+degrees incident with a column give two incompatible counts of the same
+incidences at weight 217. At order 24, exact integer Farkas certificates
+bound projections containing a six-block or seven-block directly,
+leaving finite catalogues of bounded-block projections whose exclusion
+renders every coupled two-sided degree-load linear program infeasible at
+weights 233 on $23\times24$ and 241 on $24\times24$. A cyclic matrix
+with 240 ones attains the $24\times24$ bound.
 \end{abstract}
 
 \noindent\textbf{AI transparency statement.} The author directed an
@@ -45,19 +51,20 @@ maximum-ones convention throughout. The least number of ones forcing a
 forbidden submatrix is $z(m,n)+1$.
 
 \begin{theorem}\label{thm:main}
-The square and rectangular maxima are as follows.
+The square and near-square rectangular maxima are as follows.
 \[
-\begin{array}{c@{\qquad}rrrrrrr}
+\begin{array}{c@{\qquad}rrrrrrrr}
 \toprule
-n&17&18&19&20&21&22&23\\
+n&17&18&19&20&21&22&23&24\\
 \midrule
-z(n,n)&138&150&164&180&193&210&225\\
-z(n-1,n)&132&143&156&171&185&201&216\\
+z(n,n)&138&150&164&180&193&210&225&240\\
+z(n-1,n)&132&143&156&171&185&201&216&\\
 \bottomrule
 \end{array}
 \]
-The extremal $22\times22$ matrix is unique up to independent
-permutations of its rows and columns.
+In addition, $z(21,24)\le216$, $z(22,24)\le224$, and
+$230\le z(23,24)\le232$. The extremal $22\times22$ matrix is unique up
+to independent permutations of its rows and columns.
 \end{theorem}
 
 The first rectangular entry was determined by Wei~\cite{wei}. Four of the
@@ -244,7 +251,8 @@ At weight 178 on $19\times21$ let $s$ be the number of seven-columns.
 Every column has degree at least seven, and deleting three seven-columns
 would leave 157 on $19\times18$. Thus $0\le s\le2$. Remove all $s$.
 The remaining column degrees have the form $8+e_j$ and the core row
-degrees are at least eight, by the respective 18-row bounds 170, 163 and
+degrees are at least eight, by the respective 18-row bounds 170, 163
+(\proofdir{z20x21-k33/core-search.md}{18-row core bounds}) and
 156. The sum of the $e_j$ is $10+s$. For a row of degree $d$ the
 projection has load $7d+W_r$. The two searches mark a row maximizing
 $d+W_r$ or $2d+W_r$. Applying~\eqref{eq:weights} and the point-load
@@ -266,8 +274,10 @@ necessary) whose removal gives exactly this 178-one case. This yields
 the three upper bounds 177, 185 and 193. For the reverse inequalities,
 start with the 193-one square and delete one or both of its eight-rows.
 Details of the two score bounds and the reductions appear in the
-\proofdir{z19x21-k33/README.md}{178-one exhaustion} and
-\proofdir{z20x21-k33/weight-186.md}{eight-line reductions}.
+\proofdir{z19x21-k33/README.md}{178-one exhaustion}, the
+\proofdir{z20x21-k33/weight-186.md}{20$\times$21 reduction} (using the
+\proofdir{z20x21-k33/README.md}{20$\times$20 census}), and the
+\proofdir{z21-k33/README.md}{21$\times$21 reduction}.
 
 \section{A 159-case proof at \texorpdfstring{$21\times22$}{21 by 22}}\label{sec:201}
 \begin{proposition}
@@ -374,7 +384,8 @@ five or more. The \proofdir{z22x23-k33/four-column-cover.md}{four-column
 test} and the \proofdir{z22x23-k33/three-profile-proof.md}{three-column
 test} exclude four and three. Deleting one eight-column leaves a
 209-one square with at most one eight-row, since deleting an eight-row
-of that square leaves 201 on $21\times22$ with minimum row degree nine.
+of that square leaves 201 on $21\times22$, where every extremal matrix
+has \proofdir{z21x22-k33/parent-minimum.md}{minimum row degree nine}.
 This proves the asserted incidence bound on the eight-column.
 
 Three further marked cases are needed. An eight-column with incident
@@ -389,7 +400,8 @@ is on $10+k$ ten-columns. These require $3(10+k)$ incidences with the
 nine-rows, which can supply at most thirty. For a nine-row touching
 an eight-column, the latter capacity follows by deleting that column
 and then the residual eight-row: the resulting 201-one rectangle
-needs at least three eight-columns, forcing the original nine-row to
+needs \proofdir{z21x22-k33/three-low-columns.md}{at least three
+eight-columns}, forcing the original nine-row to
 meet at least $4-k$ nine-columns.
 
 At exactly six nine-rows the \proofdir{z22x23-k33/six-nine-rows.md}{incidence
@@ -401,7 +413,12 @@ would require one eleven-row and eight further rows of degree at least
 ten outside this mark. None of its 129,226 projections admits even the
 corresponding partial placement. For clarity, let $m'$ count nine-rows on a ten-column. With two
 eight-columns, all these counts equal three. With one eight-column,
-the sum of $m'-3$ over the eleven ten-columns is at most two.
+excluding all minimum-degree-nine 209-one square parents
+(\proofdir{z22x23-k33/square-parent.md}{square-parent reduction} and
+\proofdir{z22x23-k33/last-profile.md}{final square profiles}) forces
+the unique eight-column to meet a nine-row, which then meets at most
+five ten-columns; hence the sum of $m'-3$ over the eleven ten-columns
+is at most two.
 A ten-column with $m'>3$ can hold at most $m'-2$ units of row excess
 above ten. If at least two long rows exist, all their ten-column
 incidences must now lie on these exceptional columns. They have room
@@ -579,15 +596,16 @@ Removing the last row of the second gives 216 on $22\times23$.
 Each black cell is a one.}\label{fig:witness}
 \end{figure}
 
-\section{The next order}\label{sec:24}
-There is a short cyclic construction one order further. In
-$\mathbb Z/24\mathbb Z$ take the translates of
+\section{Order 24}\label{sec:24}
+In $\mathbb Z/24\mathbb Z$ take the translates of
 $\{0,1,2,3,5,8,11,13,17,18\}$. Every triple of translates has
-intersection of size at most two. This gives 240 ones on the square
-and 230 after deleting any row. Column deletion gives
+intersection of size at most two. This gives a 10-regular $24\times24$
+witness of weight 240 (\code{z24-k33/witness-240.txt}), and deleting
+one, two, or three rows gives 230, 220, and 210 ones on $23\times24$,
+$22\times24$, and $21\times24$. Column deletion immediately gives
 $z(23,24)\le\lfloor24\cdot225/23\rfloor=234$.
 
-\begin{proposition}
+\begin{proposition}\label{prop:243}
 $z(24,24)\le\max\{240,z(23,24)+9\}\le243$.
 \end{proposition}
 \begin{proof}
@@ -606,12 +624,167 @@ load eight and five have minimum seven. None reaches nine. Hence a
 column of degree at most nine exists. Delete it and use transposition.
 \end{proof}
 
-At weight 234 on $23\times24$ every column has degree at least nine
-and at least six have degree exactly nine. Each such deletion would
-leave an extremal 225-one square. In both orientations of the stored
-square exactly one five-point column extension is admissible, and
-none of size six is. A 234-one rectangle would therefore require a
-different 225-one square. Whether another 225-one square admits such an extension remains open in this analysis.
+We now tighten the rectangular bounds to $z(23,24)\le232$ and resolve
+$z(24,24)=240$. Throughout this section, ``load'' of a marked $d$-line
+(or $d$-subset of entries on a line) means the total size of its
+projection onto the remaining lines, i.e.\ $\sum_{j}(d_j-1)$ over its
+$d$ incident opposite lines. Because the marked line already contains
+all $d$ points, any triple of those $d$ points can appear in at most
+\emph{one} of the remaining blocks without forming $K_{3,3}$.
+
+\begin{proposition}\label{prop:ladder24}
+$z(21,24)\le216$, $z(22,24)\le224$, and $z(23,24)\le233$.
+\end{proposition}
+\begin{proof}
+\emph{Weight 217 on $21\times24$.} Since $z(21,23)=208$, every column
+has degree at least $217-208=9$ (exact profile $9^{23}10^1$). Two rows
+cannot share six columns ($6\cdot9=54>12+19\cdot2=50$). As
+$21\cdot10<217$, some row has degree at least 11; marking 11 of its
+columns gives 20 blocks of size at most five on 11 points with loads in
+$\{8,9\}$ and total load at least 88. Exhaustion finds zero such
+projections, so $z(21,24)\le216$.
+
+\emph{Weight 225 on $22\times24$.} From $z(21,24)\le216$ and
+$z(22,23)=216$, every row and column has degree at least 9, column
+degrees lie in $[9,18]$, and no two rows share six columns
+($6\cdot9=54>12+20\cdot2=52$), forcing row degrees at most 13. Writing
+$W_r=\sum_{c\in r}(d_c-9)$, enumerating projections with loads in
+$[8,17]$ (all with zero 8-cliques) and excluding them with \code{borders}
+yields $W_r\le7$ for 9-rows (234 marks at load $\ge80$), $W_r\le5$ for
+10-rows (81 marks at load $\ge86$), and $W_r\le1$ for rows of degree at
+least 11 (338 marks at load $\ge90$). On the column side, excluding all
+9 projections of 11 points with at most one load-8 point and load
+$\ge98$ (zero 8-cliques) proves every column of degree $c\ge11$ meets
+at least $c-9$ nine-rows. Testing all $214\times30$ degree-profile pairs
+with $K_{3,3}$ convexity and exact integer Farkas LP certificates leaves
+zero survivors, so $z(22,24)\le224$.
+
+\emph{Weight 234 on $23\times24$.} From $z(22,24)\le224$ and
+$z(23,23)=225$, every row has degree at least 10 and every column has
+degree at least 9. By the 11-point obstruction of
+Proposition~\ref{prop:243}, no column has degree at least 11, forcing
+the column profile $9^610^{18}$. Any row of degree at least 11 meeting
+at least six 10-columns yields an 11-column subset avoiding 6-blocks
+($5\cdot9+10=55>12+21\cdot2=54$) with loads in $\{8,9\}$ and load at
+least 94; all 388 such projections have zero 8-cliques and are excluded
+by \code{borders}. Every row of degree at least 11 therefore has degree
+11 and contains all six 9-columns. Since $23\cdot10<234$, at least four
+such rows exist, forming $K_{4,6}\supset K_{3,3}$. Hence
+$z(23,24)\le233$.
+\end{proof}
+
+\begin{proposition}\label{prop:232}
+$z(23,24)\le232$.
+\end{proposition}
+\begin{proof}
+Suppose a $23\times24$ matrix has weight 233. By
+Proposition~\ref{prop:ladder24} and $z(23,23)=225$, every row has degree
+at least 9 and every column has degree at least 8.
+
+On the column side (23 remaining columns, row degrees $\ge9$), $s$ rows
+shared by two columns satisfy $9s\le2s+44$, so $s\le6$. A 6-block $B$
+has load $\le50$ and contains at least four 9-rows. Two 6-blocks give
+load $\le84$ ($d=10$) or $\le92$ ($d=11$). For a 1-six-block projection
+(block 0 $=B$ and 22 remaining blocks of size at most five meeting $B$
+in at most two points, every triple covered at most once, loads $\ge8$),
+exact integer Farkas certificates (single root duals for $d\le10$ and
+six $S_6\times S_5$ symmetry-split Farkas branch-and-bound certificates
+for $d=11$) prove total load at most $75,81,91,97$ for $d=8,9,10,11$.
+
+On the row side (22 remaining rows, column degrees $\ge8$), $s$ columns
+shared by two rows satisfy $8s\le2s+42$, so $s\le7$. A 6-block $B$ has
+load $\le48$ (forcing $2k_8+k_9\ge6$, where $k_8,k_9$ count incident 8-
+and 9-columns) and a 7-block has load 49 (forcing $k_8\ge7$). Multi-large-block
+loads are at most $82$ ($d=10$) and $89$ ($d=11$). Exact integer Farkas
+certificates prove 1-six-block loads at most $78,88,94$ for $d=9,10,11$
+(loads $\ge7$) and 1-seven-block loads (with unrestricted remaining
+block sizes) at most $78,88,94$ for $d=9,10,11$. When a 1-six-block
+11-row has $k_8=0$ (all loads $\ge8$), $\sum_{p\in B}\mathrm{load}(p)=48$
+forces every remaining block to hit exactly two points of $B$; each
+$p\in B$ then lies in 7 blocks whose intersections $t_b$ with the 5
+points outside $B$ cover disjoint pairs of those 5 points. Using
+$2t-3\le\binom{t}{2}$ gives
+$2\sum_{b\ni p}t_b\le\binom{5}{2}+3\cdot7=31$, hence
+$\sum_{b\ni p}t_b\le15$. Summing over the six points $p\in B$ gives
+$2\sum_b t_b\le90$, so total load is at most $48+45=93$.
+
+For no-6-block projections, enumeration and exclusion via
+\code{small_points}, \code{ten_points}, clique filtering
+(\code{compatible_groups}), and \code{borders} (with unconditional upper
+load and degree caps) rule out all classes in Table~\ref{tab:24}: on the column side, $C_8\le78$,
+$C_9\le85$, $C_{10}\le91$, $C_{11}\le97$, every column of degree
+$c\ge11$ meets at least $c-8$ nine-rows, and every 11-subset with three
+nine-rows has load $\le96$ (giving load $\le96+8(c-11)$ when
+$k_9=c-8$); on the row side, $R_9\le82$, $R_{10}\le88$, every 10-row
+satisfies $2k_8+k_9\ge3$ (excluding the unique load-88 profiles
+$7^19^9$ and $8^29^8$, neither of which can contain a 6-block or
+7-block), every 10-row with $(k_8,k_9)=(0,3)$ has load $\le87$
+(excluding $8^39^610^1$), and every no-6-block 11-subset has load
+$\le93$ (zero 7-cliques), extending by averaging over 11-subsets to
+$\lfloor d\cdot93/11\rfloor$ ($k_8=0$) and $\lfloor d\cdot94/11\rfloor$
+($k_8\ge1$) for all rows of degree $d\ge12$.
+
+Finally, for each of the 5{,}692 arithmetically admissible triples
+$(m_9,n_8,n_9)$ counting 9-rows, 8-columns, and 9-columns (with
+unrestricted $d_r\le24$, $d_c\le23$, $K_{3,3}$-free triple bounds, and
+pair bounds $6\binom{n_8}{2}$, $6\binom{n_9}{2}$,
+$6\binom{n_8+n_9}{2}$, and $7\binom{m_9}{2}$), exact integer Farkas
+duals certify the coupled two-sided degree-load LP infeasible.
+\end{proof}
+
+\begin{theorem}\label{thm:240}
+$z(24,24)=240$.
+\end{theorem}
+\begin{proof}
+The cyclic witness gives $z(24,24)\ge240$. Suppose a $24\times24$ matrix
+has weight 241. By Proposition~\ref{prop:232}, every row and column has
+degree at least $241-232=9$. Any $s$ lines shared by two opposite lines
+satisfy $9s\le2s+44$, forcing $s\le6$. A 6-block $B$ has load $\le50$,
+forcing at least four 9-lines in $B$, $2k+z_{10}\ge10$, and
+$\sum_{c\ge12}z_c\le d-6$. Multi-six-block loads are at most 84
+($d=10$) and 92 ($d=11$). As in Proposition~\ref{prop:232}, exact
+integer Farkas certificates prove 1-six-block loads at most $81,91,97$
+for $d=9,10,11$.
+
+Excluding the five no-6-block projection classes at weight 241
+(Table~\ref{tab:24}, all verified to have zero 8-cliques) gives
+$L_9\le85$, $L_{10}\le91$, $L_{11}\le97$, that every line of degree
+$d\ge11$ meets at least $d-8$ nine-lines (and since $24\cdot10<241$,
+both sides have a line of degree $\ge11$, forcing $3\le m_9,n_9\le23$),
+and that every 11-subset with three nine-lines avoids 6-blocks
+($3\cdot10+3\cdot9=57>56$) and has load $\le96$ (giving load
+$\le96+8(d-11)$ when $k=d-8$). For each of the 231 pairs $(m_9,n_9)$
+with $3\le m_9\le n_9\le23$ (unrestricted $d_{\max}=24$), an exact
+integer Farkas dual certifies the coupled two-sided incidence LP
+infeasible at weight 241.
+\end{proof}
+
+\begin{table}[t]\centering\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Matrix / weight & Projection class & Marks & Extra cliques & Consequence\\
+\midrule
+$23\times24$ / 233 & Col 8pt, 23 blk, loads $\ge8$, total $\ge79$ & 721 & --- & $C_8\le78$\\
+ & Col 9pt, 23 blk, loads $\ge8$, total $\ge86$ & 1{,}217 & 0 (8-cl.) & $C_9\le85$\\
+ & Col 10pt, 23 blk, loads $\ge8$, total $\ge92$ & 26{,}435 & 0 (8-cl.) & $C_{10}\le91$\\
+ & Col 11pt, 23 blk, loads $\ge8$, total $\ge98$ & 1{,}193 & 0 (8-cl.) & $C_{11}\le97$\\
+ & Col 11pt, 23 blk, loads 8--9, total $\ge97$ & 6{,}034 & 0 (8-cl.) & $k_9(c)\ge c-8$\\
+ & Col 11pt, 23 blk, loads $8^39^710^1$ & 68{,}645 & 0 (8-cl.) & $C_{11,k=3}\le96$\\
+ & Row 9pt, 22 blk, loads $\ge7$, total $\ge83$ & 699 & --- & $R_9\le82$\\
+ & Row 10pt, 22 blk, loads $\ge7$, total $\ge89$ & 1{,}687 & --- & $R_{10}\le88$\\
+ & Row 10pt, 22 blk, loads $7^19^9$ or $8^29^8$ & 25{,}141 & --- & $2k_8+k_9\ge3$\\
+ & Row 10pt, 22 blk, loads $8^39^610^1$ & 129{,}226 & --- & $R_{10,(0,3)}\le87$\\
+ & Row 11pt, 22 blk, loads $\ge7$, total $\ge94$ & 13{,}765 & 0 (7-cl.) & $R_{11,\text{no }6}\le93$\\
+\midrule
+$24\times24$ / 241 & 9pt, 23 blk, loads $\ge8$, total $\ge86$ & 1{,}217 & 0 (8-cl.) & $L_9\le85$\\
+ & 10pt, 23 blk, loads $\ge8$, total $\ge92$ & 26{,}435 & 0 (8-cl.) & $L_{10}\le91$\\
+ & 11pt, 23 blk, loads $\ge8$, total $\ge98$ & 1{,}193 & 0 (8-cl.) & $L_{11}\le97$\\
+ & 11pt, 23 blk, loads 8--9, total $\ge97$ & 6{,}034 & 0 (8-cl.) & $k(d)\ge d-8$\\
+ & 11pt, 23 blk, loads $8^39^710^1$ & 68{,}645 & 0 (8-cl.) & $L_{11,k=3}\le96$\\
+\bottomrule
+\end{tabular}
+\caption{No-6-block mark exclusions verified by \code{borders} at order 24 (all with unconditional upper load and degree caps). Row-side 10-point total-88 catalogues include zero-five-block projections.}\label{tab:24}
+\end{table}
 
 \section{Computational checks}\label{sec:replay}
 For a lower bound, encode every row as an integer with a bit for each
@@ -645,9 +818,17 @@ the earlier individual four-column case are unnecessary for
 Theorem~\ref{thm:main}. Run the Python drivers with assertions enabled
 (omit \code{-O} and \code{-OO} and leave \code{PYTHONOPTIMIZE} unset).
 The native replays use Python 3.10 or later, a C++20 compiler and 64-bit
-nauty. The degree-profile replay for the three-eight-column case also uses
-OR-Tools, SciPy and NumPy. It certifies 298 exclusions among 302 profile
-pairs. These are program-checked finite searches. Their
+nauty. The degree-profile replays for the three-eight-column case and
+for the minimum-degree-nine square parent also use OR-Tools, SciPy and
+NumPy (certifying 298 of 302 and 17 of 21 profile pairs, respectively,
+in exact integer arithmetic), and the nine-eight-column exclusion on
+$21\times23$ uses SciPy and NumPy with integer dual certificates.
+The order-24 results (Propositions~\ref{prop:ladder24}--\ref{prop:232}
+and Theorem~\ref{thm:240}) are replayed end-to-end by running
+\code{verify_242.py}, \code{verify_232.py}, and \code{verify_240.py} in
+\code{z24-k33} (using C++20, 64-bit nauty, SciPy, and NumPy, with exact
+integer Farkas certificates for all large-block and degree-load LPs).
+These are program-checked finite searches. Their
 correctness depends on the coverage arguments, the enumerators and the
 completion routines.
 
@@ -663,6 +844,9 @@ and counts refer to the same revision.
 \toprule
 Target or input & Computational step & Replay or proof index\\
 \midrule
+$16\times17$, $16\times18$ & Independent checks (132, 137)
+ & \proofdir{z16x17-k33/verify_exact.py}{\code{z16x17-k33/verify_exact.py}}\\
+ & & \proofdir{z16x18-k33/verify_exact.py}{\code{z16x18-k33/verify_exact.py}}\\
 $17\times17$ & Six-, seven-, and nine-line cases
  & \proofdir{z17-k33/verify_exact.py}{\code{z17-k33/verify_exact.py}}\\
 $17\times18$ & Both sides of a nine-column
@@ -673,24 +857,44 @@ $18\times19$ & Joint seven-column extension
  & \proofdir{z18x19-k33/verify_exact.py}{\code{z18x19-k33/verify_exact.py}}\\
 $19\times20$ & Marks in both orientations
  & \proofdir{z19x20-k33/verify_exact.py}{\code{z19x20-k33/verify_exact.py}}\\
+$18\times20$, $18\times21$ & Bounds 163, 170; $k=1$ case
+ & \proofdir{z20x21-k33/verify_core_bounds.py}{\code{z20x21-k33/verify_core_bounds.py}}\\
+ & & \proofdir{z18x20-k33/verify_progress.py}{\code{z18x20-k33/verify_progress.py}}\\
 $19\times21$ & Three counts of seven-columns
  & \proofdir{z19x21-k33/verify_weight_178.py}{\code{z19x21-k33/verify_weight_178.py}}\\
-$20\times21$, $21\times21$ & Reductions to 178
- & \proofdir{z20x21-k33/weight-186.md}{\code{z20x21-k33/weight-186.md}}\\
-$21\times22$ & Marked ten-row
+$20\times20$, $20\times21$ & 180 census and 186 reduction
+ & \proofdir{z20x21-k33/verify_bounds.py}{\code{z20x21-k33/verify_bounds.py}}\\
+ & & \proofdir{z20x21-k33/verify_weight_186.py}{\code{z20x21-k33/verify_weight_186.py}}\\
+$21\times21$ & Reduction of 194 to 186
+ & \proofdir{z21-k33/verify_bounds.py}{\code{z21-k33/verify_bounds.py}}\\
+$21\times22$ & Marked ten-row (value 201)
  & \proofdir{z21x22-k33/verify_exact.py}{\code{z21x22-k33/verify_exact.py}}\\
+ & Row min.\ 9, three eight-columns
+ & \proofdir{z21x22-k33/parent-minimum.md}{\code{z21x22-k33/parent-minimum.md}}\\
+ & & \proofdir{z21x22-k33/verify_three_low_columns.py}{\code{z21x22-k33/verify_three_low_columns.py}}\\
 $22\times22$ & Census at 210
  & \proofdir{z22-k33/verify_unique.py}{\code{z22-k33/verify_unique.py}}\\
 $21\times23$ & Exclusion of 209
  & \proofdir{z21x23-k33/no-209.md}{\code{z21x23-k33/no-209.md}}\\
 $22\times23$ & Number of eight-columns
  & \proofdir{z22x23-k33/README.md}{\code{z22x23-k33/README.md}}\\
+ & Minimum-degree-9 square parents
+ & \proofdir{z22x23-k33/verify_square_parent.py}{\code{z22x23-k33/verify_square_parent.py}}\\
+ & & \proofdir{z22x23-k33/verify_second_reduction.py}{\code{z22x23-k33/verify_second_reduction.py}}\\
  & Local degree restrictions
  & \proofdir{z22x23-k33/verify_217_loads.py}{\code{z22x23-k33/verify_217_loads.py}}\\
  & Exclusion of six nine-rows
  & \proofdir{z22x23-k33/verify_six_nines.py}{\code{z22x23-k33/verify_six_nines.py}}\\
  & Final column-score bounds
  & \proofdir{z22x23-k33/verify_217.py}{\code{z22x23-k33/verify_217.py}}\\
+$21$--$23\times24$ & Quick bounds; ladder ($\le216,224,233$)
+ & \code{z24-k33/verify_bounds.py}\\
+ & & \code{z24-k33/verify_242.py}\\
+$23\times24$ & Two-sided exclusion of 233 ($\le232$)
+ & \code{z24-k33/verify_232.py}\\
+$24\times24$ & Witness 240; exclusion of 241 ($=240$)
+ & \code{z24-k33/witness-240.txt}\\
+ & & \code{z24-k33/verify_240.py}\\
 \bottomrule
 \end{tabular}
 \end{center}
