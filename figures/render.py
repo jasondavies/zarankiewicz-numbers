@@ -1,8 +1,9 @@
-"""Draw the extremal matrices as four SVG figures, grouped by construction.
+"""Draw the extremal matrices as SVG figures, grouped by construction.
 
 chain.svg shows the matrices that extend an earlier one by a line, cyclic.svg the
 cyclic square and its rows, square-193.svg the matrices obtained from the 193-one
-square, and square-225.svg the 225-one square and its rows.
+square, square-225.svg the 225-one square and its rows, and square-240.svg the
+cyclic 240-one square.
 Where a witness is an earlier matrix plus one line, that line is outlined.
 """
 from pathlib import Path
@@ -80,6 +81,15 @@ FIGURES = {
                 ('z22x23-k33/witness-216.txt', 22, 23, ['225 square without', 'a nine-row'], None),
                 ('z23-k33/witness-225.txt', 23, 23, ['216 rectangle + one row'],
                  'z22x23-k33/witness-216.txt'),
+            ],
+        ],
+    ),
+    'square-240.svg': (
+        'An extremal binary matrix with no all-ones 3 by 3 submatrix: 24 by 24 with 240 '
+        'ones, the cyclic square with first-row support {D}.',
+        [
+            [
+                ('z24-k33/witness-240.txt', 24, 24, ['cyclic, D = {D}'], None),
             ],
         ],
     ),

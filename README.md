@@ -46,6 +46,10 @@ The 22 × 23 and 23 × 23 witnesses come from a 225-one square built from eight 
 
 ![Extremal 22 × 23 and 23 × 23 matrices with 216 and 225 ones; an outline marks the row added to the rectangle](figures/square-225.svg)
 
+The 24 × 24 witness is cyclic like the 20 × 20 square, with ten ones in every row and column.
+
+![Extremal 24 × 24 matrix with 240 ones, a cyclic square with first-row support {0, 1, 2, 3, 5, 8, 11, 13, 17, 18}](figures/square-240.svg)
+
 ## Bounds under investigation
 
 | Size | Lower bound | Upper bound | Evidence |
