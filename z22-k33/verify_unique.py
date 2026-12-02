@@ -59,6 +59,11 @@ def completions(border, marks, points, expected):
     return matrices
 
 
+def canonical_key(canonical, lines):
+    text = ' '.join(map(str, lines)).encode() + b'\n'
+    return run([canonical, '22'], input=text, capture_output=True, check=True).stdout.strip()
+
+
 def check_extensions(rows):
     cols = [sum(((r >> j) & 1) << i for i,r in enumerate(rows)) for j in range(22)]
     for lines in (rows,cols):
@@ -79,12 +84,18 @@ def main():
         small = compile_cpp(ROOT/'z18x19-k33/small_points.cpp', tmp, True)
         border = compile_cpp(ROOT/'z16x18-k33/borders.cpp', tmp)
         lift = compile_cpp(HERE/'lift_eight.cpp', tmp, True)
+        canonical = compile_cpp(ROOT/'z20x21-k33/canonical.cpp', tmp, True)
         large = projections(fives, ten, 11, 21, 90, 8, 12)
         for line in large:
             assert next(compatible_groups(tuple(map(int, line.split())), 8), None) is None
         reject(border, ('inside',11,21,11,9,13,210,'--gain'), large, 338, 1)
         squares = completions(border, projections(fives, ten, 10, 21, 85, 8, 12), 10, 13205)
         assert len(squares) == 1
+        stored_cols = [sum(((r >> j) & 1) << i for i, r in enumerate(stored)) for j in range(22)]
+        assert canonical_key(canonical, squares[0]) in {
+            canonical_key(canonical, stored),
+            canonical_key(canonical, stored_cols),
+        }
         check_extensions(squares[0])
         marks = catalogue(small, 8, 72, 21, 8)
         assert len(marks) == 326456

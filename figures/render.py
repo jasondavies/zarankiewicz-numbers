@@ -1,4 +1,4 @@
-"""Draw the extremal matrices as three SVG figures, grouped by construction.
+"""Draw the extremal matrices as four SVG figures, grouped by construction.
 
 chain.svg shows the matrices that extend an earlier one by a line, cyclic.svg the
 cyclic square and its rows, square-193.svg the matrices obtained from the 193-one
@@ -14,11 +14,11 @@ HERE = Path(__file__).resolve().parent
 # '{D}' in a caption is replaced by the difference set of a circulant witness.
 FIGURES = {
     'chain.svg': (
-        'Extremal binary matrices with no all-ones 3 by 3 submatrix, each built from an '
-        'earlier one: 17 by 17 with 138 ones; 17 by 18 with 143, the first matrix plus an '
-        'outlined column; 18 by 18 with 150; 18 by 19 with 156, the 150-one square plus an '
-        'outlined column; and 19 by 19 with 164, a second 156-one rectangle plus an '
-        'outlined row.',
+        'Extremal binary matrices with no all-ones 3 by 3 submatrix, three of the five '
+        'extending an earlier matrix by one line: 17 by 17 with 138 ones; 17 by 18 with 143, '
+        'the first matrix plus an outlined column; 18 by 18 with 150; 18 by 19 with 156, '
+        'the 150-one square plus an outlined column; and 19 by 19 with 164, a second 156-one '
+        'rectangle plus an outlined row.',
         [
             [
                 ('z17-k33/witness-138-six.txt', 17, 17, ['previously ≤ 141'], None),

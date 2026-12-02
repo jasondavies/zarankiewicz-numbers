@@ -57,7 +57,7 @@ The positive controls start with the 177-one matrix, optionally thin one or two 
 
 The case counts include repeated projections tested under different marks or score restrictions. In the recorded run one complete core reached the one-column extension test, and nineteen reached the two-column test. A second checker generated all seven-subsets of the nineteen rows and independently confirmed that none of these cores admits the required extension. The number of intermediate cores can decrease with stronger pruning. [Independent support test](../z20x21-k33/extend_eights.py)
 
-From this directory run the following command to replay all three cases. The optional cache keeps completed batches keyed by the compiled solver, parameters and full input. Use `--sevens 2`, `--sevens 1` or `--sevens 0` to replay one case.
+From this directory run the following command to replay all three cases. The optional cache keeps completed batches keyed by the compiled solver, parameters and full input. Use `--sevens 2`, `--sevens 1` or `--sevens 0` to replay one case. The prerequisite 18-row bounds, the 20 × 20 census, and the reductions from 20 × 21 and 21 × 21 are replayed by `verify_bounds.py --census`, `verify_core_bounds.py`, and `verify_weight_186.py` in [`z20x21-k33`](../z20x21-k33/README.md) together with `verify_bounds.py` in [`z21-k33`](../z21-k33/README.md).
 
 ```sh
 python3 verify_weight_178.py --jobs 8 --cache /tmp/z178-replay

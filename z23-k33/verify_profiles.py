@@ -112,6 +112,9 @@ class Counts:
         self.bound([(i,-c) for i,c in terms],-rhs)
 
     def possible(self):
+        from verify_linear import reject_integer_system, try_certify_infeasible
+        if try_certify_infeasible(self.upper,self.inequalities):
+            return False
         model = cp_model.CpModel()
         vs = [model.new_int_var(0,u,'') for u in self.upper]
         for terms,rhs in self.inequalities:
@@ -120,7 +123,6 @@ class Counts:
         solver.parameters.num_workers = 1
         status = solver.solve(model)
         if status==cp_model.INFEASIBLE:
-            from verify_linear import reject_integer_system
             reject_integer_system(self.upper,self.inequalities)
             return False
         assert status in (cp_model.FEASIBLE,cp_model.OPTIMAL)

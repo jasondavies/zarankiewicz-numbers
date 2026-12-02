@@ -2,13 +2,16 @@
 from collections import Counter
 from pathlib import Path
 from subprocess import run
+import sys
 from tempfile import TemporaryDirectory
 
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(ROOT / 'z20x21-k33'))
 from verify_three_profiles import Counts, partitions, signatures, tuple_bounds
 from verify_min9 import catalogue, compile_cpp, projections, compatible_groups
 from extend_eights import admissible, legal_supports, transpose
-
-ROOT = Path(__file__).resolve().parent.parent
 CAPS = {9: 7, 10: 4, 11: 1, 12: 1, 13: 1}
 
 

@@ -34,7 +34,8 @@ def extend(rows, weight=8):
             for c in neighbors[j:]:
                 if (a & b & c).bit_count() <= 2 and all((b & c & d).bit_count() <= 2 for d in columns):
                     result = transpose((*columns, a, b, c), 20)
-                    assert admissible(result)
+                    if not admissible(result):
+                        raise RuntimeError('constructed extension failed verification')
                     return result
     return None
 

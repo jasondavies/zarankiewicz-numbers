@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / 'z16x18-k33'))
-from replay import catalogue, compile_cpp
+from replay import catalogue, compile_cpp, reject
 
 
 def controls(solver, ordinary, minimum, rows):
@@ -44,6 +44,7 @@ def main(jobs):
         tmp = Path(tmp)
         five = compile_cpp(ROOT / 'z17x18-k33/fives.cpp', tmp, True)
         ten = compile_cpp(ROOT / 'z18-k33/ten_points.cpp', tmp, True)
+        border = compile_cpp(ROOT / 'z16x18-k33/borders.cpp', tmp)
         solver = compile_cpp(HERE / 'marked_nine_rows.cpp', tmp)
         def matrix(name):
             return list(zip(*[list(map(int, r)) for r in (ROOT / name).read_text().splitlines()]))
@@ -53,6 +54,8 @@ def main(jobs):
         families = catalogue(five, 10, 1)
         catalog = run([ten, '8', '19', '77', '5'], input=b'\n'.join(families) + b'\n',
                       capture_output=True, check=True).stdout.splitlines()
+        high = [r for r in catalog if sum(int(x).bit_count() for x in r.split()) >= 78]
+        reject(border, ('inside', 10, 19, 11, 6, 9, 185, '--gain'), high, 920, jobs)
         records = [r for r in catalog if sum(int(x).bit_count() for x in r.split()) == 77]
         assert len(records) == 315583
         def check(batch):

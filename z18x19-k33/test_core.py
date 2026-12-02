@@ -35,8 +35,8 @@ def main(path):
         print('No pair extends this core.')
         return
     full = columns + pair
-    assert sum(c.bit_count() for c in full) == 157
-    assert all((a & b & c).bit_count() <= 2 for a, b, c in combinations(full, 3))
+    if sum(c.bit_count() for c in full) != 157 or any((a & b & c).bit_count() > 2 for a, b, c in combinations(full, 3)):
+        raise RuntimeError('constructed extension failed verification')
     print('157-one witness:')
     for j in range(17, -1, -1):
         print(''.join(str(c >> j & 1) for c in full))

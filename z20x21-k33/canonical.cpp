@@ -7,7 +7,7 @@
 int main(int argc, char** argv) {
     if (argc != 2) return 2;
     const int points = std::stoi(argv[1]);
-    if (points < 1 || points > 12) return 2;
+    if (points < 1 || points > 31) return 2;
     for (std::string line; std::getline(std::cin, line);) {
         std::istringstream input(line);
         Blocks blocks;

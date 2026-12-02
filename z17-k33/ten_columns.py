@@ -78,6 +78,8 @@ def check_128_core():
 
 
 def main():
+    if not __debug__:
+        raise RuntimeError('Run with Python assertions enabled')
     check_128_core()
     checked = Counter()
     # Ten marked entries of a large row need at least 67 projected ones.

@@ -49,7 +49,7 @@ Blocks key(const Blocks& blocks) {
 }
 
 class Catalogue {
-    int lines, minimum_weight, deficit_limit, minimum_load, maximum_load;
+    int lines, minimum_weight, deficit_limit, minimum_load, maximum_load, deficit_baseline;
     std::array<Blocks,6> by_size;
     Blocks triples;
     std::vector<std::array<unsigned char,56>> images;
@@ -75,7 +75,7 @@ class Catalogue {
             int d = 0;
             for (auto b : blocks) d += (b >> j) & 1u;
             if (d > maximum_load || d+left < minimum_load) return false;
-            deficit += std::max(0, 7-d-left);
+            deficit += std::max(0, deficit_baseline-d-left);
         }
         return deficit <= deficit_limit;
     }
@@ -156,9 +156,9 @@ class Catalogue {
     }
 
 public:
-    Catalogue(int count, int weight, int deficit, int low, int high) :
+    Catalogue(int count, int weight, int deficit, int low, int high, int baseline = 7) :
         lines(count), minimum_weight(weight), deficit_limit(deficit),
-        minimum_load(low), maximum_load(high) {
+        minimum_load(low), maximum_load(high), deficit_baseline(baseline) {
         for (Mask b = 0; b < 512; ++b) {
             int d = std::popcount(b);
             if (d <= 5) by_size[d].push_back(b);
@@ -190,12 +190,14 @@ public:
 };
 
 int main(int argc, char** argv) {
-    if (argc == 6) {
+    if (argc == 6 || argc == 7) {
         int count = std::stoi(argv[1]), weight = std::stoi(argv[2]);
         int deficit = std::stoi(argv[3]), low = std::stoi(argv[4]), high = std::stoi(argv[5]);
+        int baseline = argc == 7 ? std::stoi(argv[6]) : 7;
         if (count < 1 || count > 17 || weight < 0 || deficit < 0 ||
-            low < 0 || low > high || high > count) return 2;
-        Catalogue(count, weight, deficit, low, high).run();
+            low < 0 || low > high || high > count || baseline < 0 || baseline > count ||
+            (deficit > 0 && low > baseline)) return 2;
+        Catalogue(count, weight, deficit, low, high, baseline).run();
         return 0;
     }
     if (argc != 2) return 2;

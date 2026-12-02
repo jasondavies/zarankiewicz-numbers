@@ -1,4 +1,4 @@
-// Canonical multisets of blocks on at most twelve points.
+// Canonical multisets of blocks on up to 31 points (within one nauty word).
 #pragma once
 #include <algorithm>
 #include <bit>

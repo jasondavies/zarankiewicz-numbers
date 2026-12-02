@@ -29,4 +29,4 @@ On each profile, in either orientation, $\sum_j c_j(c_j-9)>7n_9+4n_{10}+l$, wher
 
 This exhausts both alternatives in a fixed orientation. The stored witness verifies existence. Testing all $\binom{22}{7}$ possible supports on each side of the unique square gives zero admissible seven-one extensions.
 
-Run `python3 verify_unique.py` with Python 3.10+, C++20 and nauty. It regenerates all catalogues, enumerates every completion and checks the extensions on both the reconstructed square and the stored witness. [Replay](verify_unique.py) · [Ninth-point extension](lift_eight.cpp)
+Run `python3 verify_unique.py` with Python 3.10+, C++20 and nauty. It regenerates all catalogues, enumerates every completion, checks isomorphism between the reconstructed square and the stored witness, and checks the extensions on both. [Replay](verify_unique.py) · [Ninth-point extension](lift_eight.cpp)

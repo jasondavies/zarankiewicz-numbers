@@ -14,7 +14,7 @@ For each pattern, the replay searches for ten distinct nine-subsets of the ninet
 
 Further pruning uses only the same degree and intersection bounds. If two rows intersect on a set S, every other row meets S at most twice. The columns in S require at least 9|S| entries. Subtract the known entries there and allow two per unassigned row to obtain the required contribution from the next row. For two candidate rows with common set S the fixed contribution is known, the candidates contribute 2|S|, and the other nine rows contribute at most eighteen. All **315,583 patterns give zero selections** even before the last eight-row is added.
 
-Run `python3 verify_three_low_columns.py --jobs 4` from this directory with C++20, nauty and Python 3.10+. The replay first tests 100 planted selections from established witnesses, varying the count of required nine-rows and the minimum column degree separately. It regenerates the full marked catalogue and checks the obstruction at its stated parameters. [Replay](verify_three_low_columns.py) · [Search](marked_nine_rows.cpp)
+Run `python3 verify_three_low_columns.py --jobs 4` from this directory with C++20, nauty and Python 3.10+. The replay first tests 100 planted selections from established witnesses, varying the count of required nine-rows and the minimum column degree separately. It regenerates the full marked catalogue, excludes the 920 load-at-least-78 ten-column marks from the [degree proof](177-parent.md#degrees-in-b), and checks all 315,583 load-77 patterns at the stated parameters. [Replay](verify_three_low_columns.py) · [Search](marked_nine_rows.cpp)
 
 ## Consequences
 

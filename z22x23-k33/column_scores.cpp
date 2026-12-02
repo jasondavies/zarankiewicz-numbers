@@ -38,17 +38,18 @@ struct OutsideRows {
     }
     bool compatible_pair(Mask a, Mask b) const {
         Mask both = a & b;
+        if (std::popcount(both) <= 2) return true;
         return std::none_of(search.fixed.begin(), search.fixed.end(),
                             [both](Mask r){ return std::popcount(both & r) > 2; });
     }
-    bool fit_tens(int count) {
+    void ensure_tens(Lines& tens_pool, bool& has_tens) {
+        if (has_tens) return;
         if (!generated_tens) {
             search.allowed.clear();
             search.supports(all_columns, 0, 10);
             tens.swap(search.allowed);
             generated_tens = true;
         }
-        Lines pool;
         for (Mask row : tens) {
             bool allowed = true;
             // Pairs wholly inside the mark were checked during support generation.
@@ -58,14 +59,17 @@ struct OutsideRows {
                         allowed = false;
                         break;
                     }
-            if (allowed) pool.push_back(row);
+            if (allowed) tens_pool.push_back(row);
         }
-        return search.choose(pool, count);
+        has_tens = true;
     }
-    bool select(const Lines& longer, int slots, int gain) {
+    bool select(const Lines& longer, Lines& tens_pool, bool has_tens, int slots, int gain) {
         if (gain <= 0) return true;
         if (slots <= 0) return false;
-        if (gain <= slots && fit_tens(gain)) return true;
+        if (gain <= slots) {
+            ensure_tens(tens_pool, has_tens);
+            if (search.choose(tens_pool, gain)) return true;
+        }
         for (size_t i = 0; i < longer.size(); ++i) {
             // Fill slots optimistically with the longest remaining rows, then tens.
             int upper = slots;
@@ -75,8 +79,13 @@ struct OutsideRows {
             Lines next;
             for (size_t j = i + 1; j < longer.size(); ++j)
                 if (compatible_pair(longer[i], longer[j])) next.push_back(longer[j]);
+            Lines next_tens;
+            if (has_tens) {
+                for (Mask row : tens_pool)
+                    if (compatible_pair(longer[i], row)) next_tens.push_back(row);
+            }
             search.fixed.push_back(longer[i]);
-            if (select(next, slots - 1, gain - (std::popcount(longer[i]) - 9))) return true;
+            if (select(next, next_tens, has_tens, slots - 1, gain - (std::popcount(longer[i]) - 9))) return true;
             search.fixed.pop_back();
         }
         return false;
@@ -102,7 +111,8 @@ struct OutsideRows {
             longer.insert(longer.end(), elevens.begin(), elevens.end());
         }
         // For gain one, a feasible longer row always contains a feasible ten-subset.
-        return slots >= 0 && select(longer, slots, gain);
+        Lines tens_pool;
+        return slots >= 0 && select(longer, tens_pool, false, slots, gain);
     }
 };
 
