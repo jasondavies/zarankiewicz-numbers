@@ -3,7 +3,7 @@
 chain.svg shows the matrices that extend an earlier one by a line, cyclic.svg the
 cyclic square and its rows, square-193.svg the matrices obtained from the 193-one
 square, square-225.svg the 225-one square and its rows, and square-240.svg the
-cyclic 240-one square.
+cyclic 240-one square and its rows.
 Where a witness is an earlier matrix plus one line, that line is outlined.
 """
 from pathlib import Path
@@ -85,11 +85,15 @@ FIGURES = {
         ],
     ),
     'square-240.svg': (
-        'An extremal binary matrix with no all-ones 3 by 3 submatrix: 24 by 24 with 240 '
-        'ones, the cyclic square with first-row support {D}.',
+        'Extremal binary matrices with no all-ones 3 by 3 submatrix from a second cyclic '
+        'square: 23 by 24 with 230 ones, 23 rows of the square; and 24 by 24 with 240, the '
+        'cyclic square with first-row support {D}, which is the 230-one rectangle plus an '
+        'outlined row.',
         [
             [
-                ('z24-k33/witness-240.txt', 24, 24, ['cyclic, D = {D}'], None),
+                ('z23x24-k33/witness-230.txt', 23, 24, ['23 rows of the', 'cyclic square'], None),
+                ('z24-k33/witness-240.txt', 24, 24, ['cyclic, D = {D}', '230 rectangle + one row'],
+                 'z23x24-k33/witness-230.txt'),
             ],
         ],
     ),

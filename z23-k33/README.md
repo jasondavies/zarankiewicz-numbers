@@ -1,6 +1,6 @@
 # The 23 × 23 Zarankiewicz number for K₃,₃ is 225
 
-**The maximum is 225.** The [225-one matrix](witness-225.txt) has five lines of degree nine and eighteen of degree ten on each side. Deleting its last row gives the [216-one rectangle on 22 × 23](../z22x23-k33/witness-216.txt).
+**The maximum is 225.** The [225-one matrix](witness-225.txt) has five lines of degree nine and eighteen of degree ten on each side. Deleting its last row gives the [216-one rectangle on 22 × 23](../z22x23-k33/witness-216.txt). It is the only extremal square up to row and column permutations and transposition; the census at weight 225 is in the [23 × 24 proof](../z23x24-k33/README.md#the-225-one-square-parent), which uses it.
 
 In the OEIS this gives a(23) = 225 in [A350304](https://oeis.org/A350304), 226 in [A001198](https://oeis.org/A001198), 304 in [A350237](https://oeis.org/A350237) and 303 in [A347473](https://oeis.org/A347473).
 
