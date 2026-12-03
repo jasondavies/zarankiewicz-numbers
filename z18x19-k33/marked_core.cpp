@@ -19,7 +19,7 @@ struct MarkedCoreSearch {
     std::vector<int> weights;
     std::array<int, 23> future_weight{};
     int unused_capacity = 0, multiplier = 1;
-    std::array<unsigned char, 1u << outside> pair_cache{};
+    std::vector<unsigned char> pair_cache = std::vector<unsigned char>(1u << outside);
     bool compatible_pair(Mask both) {
         if (std::popcount(both) * (minimum_degree - 2) > 2 * (m - 2)) return false;
         if (std::popcount(both) <= 2)
@@ -296,9 +296,10 @@ int search(int argc, char **argv, int k, int t, int target, int alpha, int width
         check.width = width;
         if (argc >= 10) check.minimum_degree = std::stoi(argv[9]);
         if (argc >= 11) check.eight_excess = std::stoi(argv[10]);
-        check.emit_cores = argc == 12;
+        check.emit_cores = argc == 12 && output != "--ten-column-search";
         check.all_cores = all_cores;
         if (output == "--nine-column-cores") check.column_floor = 9;
+        if (output == "--ten-column-search") check.column_floor = 10;
         if (check.minimum_degree < 0 || check.minimum_degree > width ||
             check.eight_excess < -1) return 2;
         if (argc >= 7) {
@@ -319,7 +320,8 @@ int main(int argc, char **argv) {
     if (argc < 3 || argc > 12 || argc == 6)
         return 2;
     if (argc == 12 && std::string(argv[11]) != "--emit-cores" &&
-        !((std::string(argv[11]) == "--all-cores" || std::string(argv[11]) == "--nine-column-cores") && std::stoi(argv[1]) == 0)) return 2;
+        !((std::string(argv[11]) == "--all-cores" || std::string(argv[11]) == "--nine-column-cores" ||
+           std::string(argv[11]) == "--ten-column-search") && std::stoi(argv[1]) == 0)) return 2;
     int k = std::stoi(argv[1]), t = std::stoi(argv[2]);
     const int width = argc >= 8 ? std::stoi(argv[7]) : 19;
     if ((width < 19 || width > 22) || k < 0 || k > width - 10 || t < 2 || t > 12)
@@ -332,6 +334,8 @@ int main(int argc, char **argv) {
     // required excess on some eight-row. The original 18-row invocation is the default.
     if (argc >= 9) {
         const int rows = std::stoi(argv[8]);
+        if (rows == 24)
+            return search<24>(argc, argv, k, t, target, alpha, width);
         if (rows == 22)
             return search<22>(argc, argv, k, t, target, alpha, width);
         if (rows == 21)

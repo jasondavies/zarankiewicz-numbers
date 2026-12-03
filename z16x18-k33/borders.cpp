@@ -531,6 +531,7 @@ bool can_gain(Lines& fixed, const Lines& pool, int slots, int gap, int baseline)
     }
     return false;
 }
+#ifndef MARKED_BORDER_LIBRARY
 int main(int argc, char** argv) {
     if (argc != 8 && argc != 9) return 2;
     const bool gain_pruning = argc == 9;
@@ -538,11 +539,12 @@ int main(int argc, char** argv) {
     if (gain_pruning && !enumerate && std::string(argv[8]) != "--gain") return 2;
     const std::string side = argv[1];
     const bool outside = side == "outside";
-    if (!outside && side != "inside") return 2;
+    const bool either = side == "either";
+    if (!outside && !either && side != "inside") return 2;
     const int points = std::stoi(argv[2]), n = std::stoi(argv[3]), extra = std::stoi(argv[4]);
     const int low = std::stoi(argv[5]), high = std::stoi(argv[6]), weight = std::stoi(argv[7]);
-    if (points < 1 || points > 18 || n < 1 || n > SupportGenerator::max_n || extra < 1 ||
-        low < int(outside) || high > n+int(outside) || high < low) return 2;
+    if (points < 1 || points > 18 || n < 1 || n + int(either) > SupportGenerator::max_n || extra < 1 ||
+        low < int(outside) || high > n+int(outside || either) || high < low) return 2;
     const Mask marker = 1u << n;
 
     std::string line;
@@ -566,11 +568,14 @@ int main(int argc, char** argv) {
                 for (int k = 0; k < j; ++k)
                     if (std::popcount(both & fixed[k]) > 2)
                         throw std::logic_error("invalid projection");
-                pairs.push_back(both & (marker-1));
+                pairs.push_back(either ? both : both & (marker-1));
             }
         }
         ++cases;
-        SupportGenerator gen(n, pairs);
+        // In either mode the marked position is an ordinary support bit.
+        // Two fixed lines already meeting there still forbid a third line
+        // from covering three positions of their intersection.
+        SupportGenerator gen(n + int(either), pairs);
         int peak = std::min(high, target-(extra-1)*low);
         Lines pool;
         for (; peak >= low && extra*peak >= target; --peak) {
@@ -599,3 +604,4 @@ int main(int argc, char** argv) {
     }
     std::cout << (enumerate ? "enumerated " : "excluded ") << cases << '\n';
 }
+#endif

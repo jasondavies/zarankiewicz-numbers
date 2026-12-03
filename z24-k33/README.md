@@ -3,7 +3,7 @@
 For matrices avoiding an all-ones 3 × 3, the cyclic witness and computer-verified exhaustions in this directory establish:
 
 - **$z(24,24;3,3) = 240$** (exact),
-- **$230 \le z(23,24;3,3) \le 232$**,
+- **$z(23,24;3,3) = 230$** (upper bound 232 proved below; exact exclusion of 232 and 231 in [`z23x24-k33`](../z23x24-k33/README.md)),
 - **$220 \le z(22,24;3,3) \le 224$**,
 - **$210 \le z(21,24;3,3) \le 216$**.
 

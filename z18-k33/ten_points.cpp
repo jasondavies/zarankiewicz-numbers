@@ -1,11 +1,11 @@
-// Enumerate block multisets on nine to eleven points with a prescribed total-size floor and load range.
+// Enumerate block multisets on seven to thirteen points with a prescribed total-size floor and load range.
 #include "../z16x18-k33/block_families.hpp"
 #include <array>
 #include <iostream>
 #include <sstream>
 #include <string>
 
-constexpr int max_points = 11;
+constexpr int max_points = 13;
 int points = 10;
 using Loads = std::array<int, max_points>;
 std::array<Blocks,6> by_size;
@@ -144,7 +144,15 @@ void fours(Blocks& base, const Blocks& pool, int need, int weight, const Loads& 
 }
 
 void explore(const Blocks& fives) {
-    int m = fives.size(), qmin = std::max(0,minimum_total-3*block_count-2*m), qmax=block_count-m;
+    int m = fives.size(), weight = 0, triples = 0;
+    for (unsigned mask : fives) {
+        int size = std::popcount(mask);
+        if (size < 5 || size > 6 || mask >= (1u << points))
+            throw std::invalid_argument("expected fixed blocks of size five or six");
+        weight += size;
+        triples += size * (size-1) * (size-2) / 6;
+    }
+    int qmin = std::max(0, minimum_total-weight-3*(block_count-m)), qmax = block_count-m;
     int pmin = (4 * qmin + points - 1) / points;
     Loads five_loads{};
     for (unsigned b : fives)
@@ -158,7 +166,7 @@ void explore(const Blocks& fives) {
         level.insert(canonical_blocks(points,marked));
     }
     for (int p=0; p<=maximum_load && !level.empty(); ++p) {
-        if (10 * m + 4 * p > triple_cap) break;
+        if (triples + 4 * p > triple_cap) break;
         std::set<Blocks> next;
         for (const auto& state : level) {
             Blocks base=state;
@@ -183,7 +191,7 @@ void explore(const Blocks& fives) {
                 if (loads[j] == maximum_load || four_loads[j] == p) full_mask |= 1u << j;
             }
             int need_more_p = std::max(1, pmin - p);
-            bool can_grow = (p < qmax && 10*m + 4*(p+1) <= triple_cap &&
+            bool can_grow = (p < qmax && triples + 4*(p+1) <= triple_cap &&
                              loads[pivot_idx] + need_more_p <= maximum_load);
             for (unsigned b : by_size[4]) {
                 if (!fits(b,base)) continue;
@@ -203,9 +211,9 @@ void explore(const Blocks& fives) {
             // Choose a point of maximum four-block frequency. The q fours
             // contribute 4*q incidences, at most p at each of the points.
             for (int q=std::max(p,qmin); q<=qmax && 4*q<=points*p; ++q) {
-                if (10*m + 4*q + balanced_triples(block_count-m-q, minimum_total-5*m-4*q) > triple_cap)
+                if (triples + 4*q + balanced_triples(block_count-m-q, minimum_total-weight-4*q) > triple_cap)
                     continue;
-                fours(base,off,q-p,5*m+4*p,loads,four_loads,p,10*m+4*p);
+                fours(base,off,q-p,weight+4*p,loads,four_loads,p,triples+4*p);
             }
         }
         level.swap(next);
@@ -221,7 +229,7 @@ int main(int argc, char** argv) {
         minimum_load = std::stoi(argv[4]);
     }
     if (argc == 6) points = std::stoi(argv[5]);
-    if (points < 9 || points > max_points) return 2;
+    if (points < 7 || points > max_points) return 2;
     triple_cap = points * (points - 1) * (points - 2) / 6;
     // At or below total 4*block_count the caller must include a blank line for the empty five-block family.
     if (block_count < 1 || block_count > 30 || points + block_count + 1 > WORDSIZE ||
@@ -234,7 +242,9 @@ int main(int argc, char** argv) {
         std::istringstream input(line);
         Blocks fives;
         for (unsigned b; input>>b;) fives.push_back(b);
-        if (int(fives.size()) < minimum_total-4*block_count) return 2;
+        int best = 4 * (block_count - int(fives.size()));
+        for (unsigned b : fives) best += std::popcount(b);
+        if (best < minimum_total) return 2;
         explore(fives);
     }
     for (const auto& base : answers) {
